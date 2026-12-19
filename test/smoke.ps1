@@ -1,7 +1,7 @@
 # Smoke test for a built bundle: makes 7z archives with every filter the
 # plug-in must decode, installs each through a real NSIS installer that uses
 # the bundle's makensis, stubs and nsis7z.dll, and compares the files.
-# Usage: test/smoke.ps1 -Bundle <dir containing nsis-bundle/>
+# Usage: test/smoke.ps1 -Bundle <dir containing nsis/, the legacy-layout release archive>
 param([Parameter(Mandatory = $true)][string]$Bundle)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -10,8 +10,9 @@ $root = Split-Path -Parent $PSScriptRoot
 $work = Join-Path ([IO.Path]::GetTempPath()) "nsis7z-smoke-$PID"
 Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $work | Out-Null
-$makensis = Join-Path $Bundle 'nsis-bundle\windows\makensis.exe'
-$env:NSISDIR = Join-Path $Bundle 'nsis-bundle\windows'
+# Bin\makensis.exe with NSISDIR set: how app-builder-lib runs a legacy-layout customNsisBinary.
+$makensis = Join-Path $Bundle 'nsis\Bin\makensis.exe'
+$env:NSISDIR = Join-Path $Bundle 'nsis'
 $sevenZip = (Get-Command 7z.exe -ErrorAction SilentlyContinue).Source
 if (-not $sevenZip) { $sevenZip = 'C:\Program Files\7-Zip\7z.exe' }
 
@@ -91,7 +92,7 @@ $inside = @(Get-ChildItem -Recurse -File "$work\inst-absolute\extract" -ErrorAct
 "absolute-path-archive    unicode  {0}  [written outside OUTDIR: {1}; files inside: {2}]" -f ($(if (-not $escaped) { 'PASS' } else { 'FAIL' })), $escaped, $inside
 if ($escaped) { $failures += 'absolute-path' }
 
-Get-ChildItem -Recurse (Join-Path $Bundle 'nsis-bundle\windows\Plugins') -Filter nsis7z.dll | ForEach-Object {
+Get-ChildItem -Recurse (Join-Path $Bundle 'nsis\Plugins') -Filter nsis7z.dll | ForEach-Object {
   "{0} {1} {2}" -f $_.Directory.Name, $_.VersionInfo.FileVersion, (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()
 }
 Get-ChildItem -Force "$work\inst-*" -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.Attributes = 'Normal' }
