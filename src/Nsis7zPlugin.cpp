@@ -1,4 +1,4 @@
-// Plugin.cpp - NSIS entry points of the nsis7z plug-in.
+// Nsis7zPlugin.cpp - NSIS entry points of the nsis7z plug-in.
 //
 // Exports Extract, ExtractWithDetails and ExtractWithCallback with the calling
 // convention and stack behaviour of the original Nsis7z plug-in: the archive
@@ -17,7 +17,7 @@
 
 #include <commctrl.h>
 
-#include "Extract.h"
+#include "Nsis7zExtract.h"
 
 #ifdef NSIS7Z_ANSI
 typedef char NsisChar;

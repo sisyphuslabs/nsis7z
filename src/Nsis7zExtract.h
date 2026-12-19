@@ -1,4 +1,4 @@
-// Extract.h - archive extraction used by the NSIS entry points.
+// Nsis7zExtract.h - archive extraction used by the NSIS entry points.
 
 #ifndef NSIS7Z_EXTRACT_H
 #define NSIS7Z_EXTRACT_H

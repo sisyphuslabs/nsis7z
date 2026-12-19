@@ -22,8 +22,8 @@ exploit.
   (LZMA, LZMA2, the BCJ/BCJ2/ARM64/ARM/ARMT/PPC/SPARC/IA64/RISC-V branch filters,
   Delta, Copy, ByteSwap). This is 7-Zip's own `Format7zExtractR` object set;
   no encryption, no other archive formats, no compression.
-- Plug-in front end: [`src/Plugin.cpp`](src/Plugin.cpp) and
-  [`src/Extract.cpp`](src/Extract.cpp). Exports `Extract`, `ExtractWithDetails` and
+- Plug-in front end: [`src/Nsis7zPlugin.cpp`](src/Nsis7zPlugin.cpp) and
+  [`src/Nsis7zExtract.cpp`](src/Nsis7zExtract.cpp). Exports `Extract`, `ExtractWithDetails` and
   `ExtractWithCallback` with the stack behaviour of the original plug-in: the
   arguments are popped, nothing is pushed back, and the NSIS error flag is left
   untouched (electron-builder's `extractAppPackage.nsh` relies on both).
@@ -85,4 +85,4 @@ records the compiler used for each release.
 The DLLs contain 7-Zip code, licensed under the GNU LGPL 2.1 or later
 ([licenses/License.txt](licenses/License.txt), [licenses/copying.txt](licenses/copying.txt)).
 The plug-in front end in `src/` is released under the same licence. The NSIS
-plug-in ABI structures mirrored in `src/Plugin.cpp` come from NSIS (zlib licence).
+plug-in ABI structures mirrored in `src/Nsis7zPlugin.cpp` come from NSIS (zlib licence).

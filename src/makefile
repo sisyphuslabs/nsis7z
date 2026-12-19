@@ -17,8 +17,8 @@ CFLAGS = $(CFLAGS) -DNSIS7Z_ANSI
 !ENDIF
 
 CURRENT_OBJS = \
-  $O\Extract.obj \
-  $O\Plugin.obj \
+  $O\Nsis7zExtract.obj \
+  $O\Nsis7zPlugin.obj \
 
 COMMON_OBJS = \
   $O\CRC.obj \

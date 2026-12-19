@@ -1,4 +1,4 @@
-// Extract.cpp - 7z extraction for the NSIS plug-in, built on the 7-Zip
+// Nsis7zExtract.cpp - 7z extraction for the NSIS plug-in, built on the 7-Zip
 // archive handler interface (see CPP/7zip/UI/Client7z/Client7z.cpp).
 
 #include "StdAfx.h"
@@ -14,7 +14,7 @@
 #include "../../Common/FileStreams.h"
 #include "../../Archive/IArchive.h"
 
-#include "Extract.h"
+#include "Nsis7zExtract.h"
 
 using namespace NWindows;
 using namespace NFile;
