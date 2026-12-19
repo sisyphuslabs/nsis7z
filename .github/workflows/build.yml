@@ -1,0 +1,77 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dll:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build nsis7z.dll variants
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dll
+          path: out/
+
+  bundle:
+    needs: dll
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dll
+          path: out/
+      - name: Repackage the NSIS bundle
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "${GITHUB_REF_TYPE}" != tag ]; then version="0.0.0-${GITHUB_SHA::7}"; fi
+          ./scripts/bundle.sh "$version"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  smoke:
+    needs: bundle
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Install through real NSIS installers
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory bundle | Out-Null
+          tar -xzf (Get-ChildItem dist/*.tar.gz).FullName -C bundle
+          ./test/smoke.ps1 -Bundle (Resolve-Path bundle)
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: smoke
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" --notes-file <(printf 'nsis7z.dll built from 7-Zip source by run %s.\n\n```\n%s\n```\n' "$GITHUB_RUN_ID" "$(cat dist/SHA256SUMS)")

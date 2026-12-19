@@ -1,0 +1,15 @@
+{
+  "7zip": {
+    "version": "26.06",
+    "date": "2026-11-06",
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz",
+    "sha256": "a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4",
+    "note": "Linked as the source download from https://www.7-zip.org/download.html"
+  },
+  "nsisBundle": {
+    "version": "3.13",
+    "url": "https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis@2.0.4/nsis-bundle-3.13.tar.gz",
+    "sha256": "c18e9ad9684cf4c5bbd7b768cbf1b056d40771d7bd9ae1b513346452decf89d2",
+    "note": "electron-builder's unified NSIS bundle; only nsis7z.dll is replaced"
+  }
+}

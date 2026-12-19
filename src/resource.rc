@@ -1,0 +1,3 @@
+#include "../../../../C/7zVersion.rc"
+
+MY_VERSION_INFO_DLL("7-Zip NSIS Plug-in", "nsis7z")
