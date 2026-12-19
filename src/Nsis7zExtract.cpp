@@ -13,6 +13,10 @@
 #include "../../../Windows/PropVariant.h"
 
 #include "../../Common/FileStreams.h"
+// This file instantiates the interface GUIDs (MyInitGuid.h above), so it
+// includes every interface header the linked 7-Zip code uses.
+#include "../../ICoder.h"
+#include "../../IPassword.h"
 #include "../../Archive/IArchive.h"
 
 #include "Nsis7zExtract.h"
