@@ -46,21 +46,27 @@ Each `v*` tag publishes, from the workflow run that built and tested it:
 - `nsis7z-<variant>.dll`, `build-info.txt` (compiler and runner image) and
   `SHA256SUMS`.
 
-electron-builder configuration (app-builder-lib 26.x):
+- `nsis-<nsis>-nsis7z-<7zip>.tar.gz` and `nsis-resources-<nsis>-nsis7z-<7zip>.tar.gz`: the
+  same files in app-builder-lib's legacy layout (`Bin/makensis.exe`, `linux/makensis`,
+  `mac/makensis`, `elevate.exe`; `plugins/<variant>/`).
+
+electron-builder configuration (app-builder-lib 26.x), with `toolsets.nsis` left unset:
 
 ```json
 {
-  "toolsets": { "nsis": "1.2.1" },
   "nsis": {
-    "customNsisBinary": { "url": "<bundle url>", "version": "<release>", "checksum": "<sha256>" },
-    "customNsisResources": { "url": "<bundle url>", "version": "<release>", "checksum": "<sha256>" }
+    "customNsisBinary": { "url": "<nsis-... url>", "version": "<release>", "checksum": "<sha256>" },
+    "customNsisResources": { "url": "<nsis-resources-... url>", "version": "<release>", "checksum": "<sha256>" }
   }
 }
 ```
 
-Both keys are needed: `customNsisBinary` replaces makensis and the stubs,
-`customNsisResources` replaces the plug-in directory (without it the plug-ins come
-from the stock bundle).
+Use the legacy-layout pair rather than the unified bundle with `toolsets.nsis: "1.2.1"`: on a
+Windows build host that toolset runs the bundle's `makensis.cmd`, and cmd.exe re-splits the quoted
+`-X` arguments app-builder-lib passes (`-XOutFile "..."`), so makensis fails with
+`unterminated string parsing line at <command line>`. The legacy layout runs `Bin/makensis.exe`
+directly. Both keys are needed: without `customNsisResources` the plug-ins come from
+electron-builder's stock resources, which carry the 2019 nsis7z.dll.
 
 ## Build and test
 

@@ -55,7 +55,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory bundle | Out-Null
-          tar -xzf (Get-ChildItem dist/*.tar.gz).FullName -C bundle
+          tar -xzf (Get-ChildItem dist/nsis-3*.tar.gz).FullName -C bundle
           ./test/smoke.ps1 -Bundle (Resolve-Path bundle)
 
   release:
