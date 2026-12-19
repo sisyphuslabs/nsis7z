@@ -25,6 +25,14 @@ using namespace NWindows;
 using namespace NFile;
 using namespace NDir;
 
+// ArchiveExports.cpp matches archive class ids against this base id
+// (defined in DllExports2.cpp, which the plug-in does not link).
+Z7_DEFINE_GUID(CLSID_CArchiveHandler,
+    k_7zip_GUID_Data1,
+    k_7zip_GUID_Data2,
+    k_7zip_GUID_Data3_Common,
+    0x10, 0x00, 0x00, 0x01, 0x10, 0x00, 0x00, 0x00);
+
 Z7_DEFINE_GUID(CLSID_Format7z,
     0x23170F69, 0x40C1, 0x278A, 0x10, 0x00, 0x00, 0x01, 0x10, 0x07, 0x00, 0x00);
 
